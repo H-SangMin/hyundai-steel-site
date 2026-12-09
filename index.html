@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>현대제철 | HYUNDAI STEEL</title>
+<meta name="description" content="현대제철 기업 소개 - 회사소개, 제품, 산업별 솔루션, 탄소중립, 뉴스, 문의">
+
+<script>
+/* =====================================================================
+   DATA — 화면에 보이는 모든 문구는 여기에서만 수정하세요.
+   - "[확인 필요]"가 들어간 문구는 화면에서 노란색으로 강조됩니다.
+   - 실제 값으로 바꾼 뒤 "[확인 필요]"를 지우면 강조도 사라집니다.
+   ===================================================================== */
+const DATA = {
+  meta: {
+    logoText: 'HYUNDAI STEEL',
+    logoSub: '현대제철',
+    pageHeading: '현대제철 HYUNDAI STEEL'
+  },
+
+  utility: {
+    snsLabel: '공식 SNS',
+    sns: [
+      { name: 'YouTube',   icon: 'youtube',   url: '#' },
+      { name: 'Instagram', icon: 'instagram', url: '#' },
+      { name: 'Facebook',  icon: 'facebook',  url: '#' },
+      { name: 'LinkedIn',  icon: 'linkedin',  url: '#' },
+      { name: '블로그',     icon: 'blog',      url: '#' }
+    ],
+    languageLabel: '언어 선택',
+    languages: [
+      { label: 'KOR', lang: 'ko', href: '#', active: true },
+      { label: 'ENG', lang: 'en', href: '#', active: false }
+    ],
+    contactLabel: '문의하기',
+    contactHref: '#contact'
+  },
+
+  nav: [
+    { id: 'about',     label: '회사소개' },
+    { id: 'products',  label: '제품' },
+    { id: 'solutions', label: '산업별 솔루션' },
+    { id: 'carbon',    label: '탄소중립' },
+    { id: 'news',      label: '뉴스' },
+    { id: 'contact',   label: '문의' }
+  ],
+  navLabels: { main: '주 메뉴', open: '메뉴 열기', close: '메뉴 닫기', skip: '본문 바로가기' },
+
+  hero: {
+    label: '주요 소식',
+    interval: 6000,                // 자동 전환 간격(ms)
+    controls: { prev: '이전 슬라이드', next: '다음 슬라이드', pause: '자동 전환 일시정지', play: '자동 전환 재생', choose: '슬라이드 선택' },
+    slides: [
+      {
+        eyebrow: 'HYUNDAI STEEL',
+        title: '철로 더 나은 내일을 만듭니다',
+        desc: '자원순환형 철강 기업, 현대제철이 산업의 기초를 단단하게 받칩니다.',
+        cta: { label: '회사소개 보기', href: '#about' },
+        imageAlt: '당진제철소 전경 사진'
+      },
+      {
+        eyebrow: 'CARBON NEUTRAL 2050',
+        title: '2050 탄소중립, 지속 가능한 철강의 길',
+        desc: '전기로 기반 저탄소 공정과 수소 기술로 탄소 배출을 단계적으로 줄여 갑니다.',
+        cta: { label: '탄소중립 로드맵', href: '#carbon' },
+        imageAlt: '전기로 조업 현장과 친환경 설비 사진'
+      },
+      {
+        eyebrow: 'AUTOMOTIVE STEEL',
+        title: '더 가볍고 더 안전한 차세대 자동차강판',
+        desc: '초고장력강과 핫스탬핑 강판으로 차체 경량화와 충돌 안전성을 함께 높입니다.',
+        cta: { label: '제품 보기', href: '#products' },
+        imageAlt: '자동차강판 코일과 차체 프레임 사진'
+      }
+    ]
+  },
+
+  about: {
+    eyebrow: 'ABOUT US',
+    heading: '산업의 기초를 만드는 철강 기업',
+    paragraphs: [
+      '현대제철은 고로와 전기로를 함께 운영하는 복합 철강 기업으로, 자동차·건설·조선·에너지 등 국가 기간산업에 필요한 철강재를 공급합니다.',
+      '쇳물에서 열연·냉연·후판·봉형강·특수강에 이르는 폭넓은 제품군과 기술 역량으로 고객과 함께 더 나은 미래를 만들어 갑니다.'
+    ],
+    stats: [
+      { label: '설립연도',     value: 1953,  decimals: 0, plain: true, suffix: '년',   note: '[확인 필요]' },
+      { label: '매출',         value: 23.2,  decimals: 1, suffix: '조 원', note: '연결 기준 [확인 필요]' },
+      { label: '임직원 수',     value: 12000, decimals: 0, suffix: '명',   note: '[확인 필요]' },
+      { label: '조강 생산능력', value: 2400,  decimals: 0, suffix: '만 톤', note: '연간 [확인 필요]' }
+    ]
+  },
+
+  sites: {
+    eyebrow: 'BUSINESS SITES',
+    heading: '국내 주요 사업장',
+    note: '※ 사업장별 생산 제품은 최신 기준으로 [확인 필요]',
+    items: [
+      { name: '당진제철소', region: '충청남도 당진', products: '열연·냉연·후판·자동차강판·특수강', imageAlt: '당진제철소 사진' },
+      { name: '인천공장',   region: '인천광역시',   products: '철근·H형강·형강',                 imageAlt: '인천공장 사진' },
+      { name: '포항공장',   region: '경상북도 포항', products: '형강·철근',                       imageAlt: '포항공장 사진' },
+      { name: '순천공장',   region: '전라남도 순천', products: '냉연·도금 자동차강판',            imageAlt: '순천공장 사진' },
+      { name: '울산공장',   region: '울산광역시',   products: '자동차용·구조용 강관',             imageAlt: '울산공장 사진' }
+    ]
+  },
+
+  products: {
+    eyebrow: 'PRODUCTS',
+    heading: '제품',
+    lead: '현대제철은 판재부터 봉형강, 특수강, 강관까지 산업 전반에 쓰이는 철강재를 생산합니다.',
+    items: [
+      { name: '열연',         desc: '자동차·강관·건설 등 여러 산업의 기초 소재가 되는 강판', imageAlt: '열연 코일 사진' },
+      { name: '냉연',         desc: '표면이 매끄럽고 두께가 정밀해 가전·자동차에 쓰이는 강판', imageAlt: '냉연 코일 사진' },
+      { name: '자동차강판',   desc: '초고장력·핫스탬핑으로 차체를 가볍고 안전하게 만드는 강판', imageAlt: '자동차강판 사진' },
+      { name: '후판',         desc: '두꺼운 강판으로 선박·해양플랜트·교량 구조물에 사용', imageAlt: '후판 사진' },
+      { name: '철근',         desc: '콘크리트 구조물의 강도를 높이는 건설용 핵심 강재', imageAlt: '철근 묶음 사진' },
+      { name: 'H형강·형강',   desc: '건축물과 교량의 뼈대를 이루는 구조용 강재', imageAlt: 'H형강 사진' },
+      { name: '특수강',       desc: '엔진·변속기 등 기계 부품에 쓰이는 고강도 강재', imageAlt: '특수강 봉강 사진' },
+      { name: '강관',         desc: '자동차 부품, 건설 구조물, 에너지 수송에 쓰이는 파이프', imageAlt: '강관 사진' }
+    ]
+  },
+
+  solutions: {
+    eyebrow: 'INDUSTRY SOLUTIONS',
+    heading: '산업별 솔루션',
+    lead: '산업을 선택하면 해당 분야에 쓰이는 현대제철 제품을 볼 수 있습니다.',
+    hint: '위에서 산업을 선택하세요.',
+    panelSuffix: ' 분야 적용 제품',
+    items: [
+      { name: '자동차',    icon: 'car',      desc: '차체·섀시·구동계 부품에 쓰이는 고강도 경량 소재', products: ['자동차강판', '냉연', '특수강', '강관'] },
+      { name: '건설',      icon: 'building', desc: '건축물과 플랜트의 골조·기초를 이루는 구조용 강재', products: ['철근', 'H형강·형강', '후판', '강관'] },
+      { name: '조선·해양', icon: 'ship',     desc: '선박 선체와 해양 구조물에 쓰이는 고강도 후판', products: ['후판', '형강'] },
+      { name: '에너지',    icon: 'bolt',     desc: '풍력 타워, 송유·가스관, 발전 설비용 강재', products: ['후판', '강관', '열연'] },
+      { name: '인프라',    icon: 'bridge',   desc: '교량·도로·철도 등 사회 기반 시설용 강재', products: ['H형강·형강', '철근', '후판'] },
+      { name: '방산',      icon: 'shield',   desc: '방호 성능이 필요한 장비와 구조물용 소재', products: ['특수강', '후판'] }
+    ]
+  },
+
+  carbon: {
+    eyebrow: 'CARBON NEUTRAL',
+    heading: '2050 탄소중립을 향해',
+    paragraphs: [
+      '현대제철은 철스크랩을 다시 쓰는 전기로 공정과 고로 공정을 함께 운영하는 강점을 살려, 탄소 배출을 단계적으로 줄이는 로드맵을 추진하고 있습니다.',
+      '공정 효율 개선, 전기로 기반 고급 판재 생산, 수소 활용 기술 개발로 2050년 탄소중립을 실현하겠습니다.'
+    ],
+    lowCarbon: {
+      title: '저탄소 강재',
+      text: '탄소 배출을 줄인 공정으로 생산한 저탄소 강재 브랜드 [확인 필요]를 고객에게 공급합니다.'
+    },
+    roadmapLabel: '탄소중립 단계별 로드맵',
+    roadmap: [
+      { phase: '현재',      year: '2026 [확인 필요]', title: '저탄소 공정 전환 기반 구축', desc: '에너지 효율 개선과 전기로-고로 복합 공정 도입을 추진합니다. [확인 필요]' },
+      { phase: '중간 목표', year: '2030 [확인 필요]', title: '탄소 배출량 단계적 감축',     desc: '기준연도 대비 탄소 배출량 [확인 필요]% 감축을 목표로 합니다.' },
+      { phase: '최종 목표', year: '2050',             title: '탄소중립 달성',              desc: '수소 기반 제철 기술과 재생에너지 활용으로 순배출 제로를 실현합니다.' }
+    ]
+  },
+
+  news: {
+    eyebrow: 'NEWS',
+    heading: '현대제철 뉴스',
+    moreLabel: '전체 보기',
+    moreHref: '#news',
+    notice: '※ 아래 소식은 화면 확인용 임시 데이터입니다. [확인 필요]',
+    items: [
+      { category: '보도자료', title: '현대제철, 저탄소 강재 공급 확대로 친환경 시장 공략', date: '2026-12-03', url: '#news' },
+      { category: '보도자료', title: '차세대 자동차강판 신제품 개발 완료, 내년 양산 돌입',   date: '2026-11-27', url: '#news' },
+      { category: '공지',     title: '2026년 하반기 협력사 동반성장 간담회 개최 안내',      date: '2026-11-20', url: '#news' },
+      { category: '보도자료', title: '당진제철소, 에너지 효율 개선 설비 가동 시작',         date: '2026-11-12', url: '#news' },
+      { category: '사회공헌', title: '임직원 봉사단, 지역 사회 겨울나기 나눔 활동 진행',    date: '2026-11-05', url: '#news' }
+    ]
+  },
+
+  contact: {
+    eyebrow: 'CONTACT',
+    heading: '제품과 기술에 대해 문의하세요',
+    lead: '제품 사양, 기술 지원, 구매 상담 등 궁금한 점을 남겨 주시면 담당자가 확인 후 연락드립니다.',
+    info: [
+      { label: '대표 전화', value: '[확인 필요]' },
+      { label: '이메일',    value: '[확인 필요]' }
+    ],
+    requiredNote: '* 표시는 필수 입력 항목입니다.',
+    fields: {
+      company: { label: '회사명',   placeholder: '예) 현대제철',            autocomplete: 'organization' },
+      name:    { label: '이름',     placeholder: '이름을 입력하세요',        autocomplete: 'name' },
+      email:   { label: '이메일',   placeholder: 'name@company.com',         autocomplete: 'email' },
+      message: { label: '문의 내용', placeholder: '문의하실 내용을 10자 이상 입력하세요' }
+    },
+    consentLabel: '개인정보 수집·이용에 동의합니다.',
+    consentDetailTitle: '수집 항목 및 이용 목적 보기',
+    consentDetail: '수집 항목: 회사명, 이름, 이메일 / 이용 목적: 문의 답변 / 보유 기간: 문의 처리 후 [확인 필요] 보관 후 파기',
+    submitLabel: '문의 보내기',
+    successMessage: '접수되었습니다. 담당자가 확인 후 입력하신 이메일로 연락드리겠습니다.',
+    errors: {
+      company: '회사명을 입력하세요.',
+      name: '이름을 입력하세요.',
+      emailRequired: '이메일을 입력하세요.',
+      emailFormat: '이메일 형식이 올바르지 않습니다. 예) name@company.com',
+      message: '문의 내용을 10자 이상 입력하세요.',
+      consent: '개인정보 수집·이용에 동의해야 문의를 보낼 수 있습니다.'
+    },
+    messageMinLength: 10
+  },
+
+  footer: {
+    quickLinksTitle: '바로가기',
+    addresses: [
+      { label: '본사',       value: '인천광역시 동구 중봉대로 63 [확인 필요]' },
+      { label: '서울사무소', value: '서울특별시 서초구 헌릉로 12 [확인 필요]' }
+    ],
+    phone: { label: '대표 전화', value: '[확인 필요]' },
+    policies: [
+      { label: '개인정보처리방침', href: '#', strong: true },
+      { label: '이용약관',         href: '#' }
+    ],
+    copyright: '© 2026 HYUNDAI STEEL. All rights reserved.'
+  }
+};
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: { DEFAULT: '#0b4a8b', dark: '#083766', light: '#eaf1f9' }   /* 임시 주색: CI 값으로 교체 */
+        },
+        fontFamily: {
+          sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif']
+        }
+      }
+    }
+  };
+</script>
+<style>
+  :root { --brand: #0b4a8b; --header-h: 64px; }
+  @media (min-width: 768px) { :root { --header-h: 80px; } }
+  html { scroll-behavior: smooth; }
+  body { font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+  .container-x { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+  @media (min-width: 768px) { .container-x { padding-left: 2rem; padding-right: 2rem; } }
+  @media (min-width: 1264px) { .container-x { padding-left: 0; padding-right: 0; } }
+  main section[id] { scroll-margin-top: var(--header-h); }
+  #main:focus { outline: none; }
+
+  /* 포커스 표시 */
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
+  .on-dark :focus-visible { outline-color: #fcd34d; }
+
+  .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; background: #fff; color: var(--brand); padding: .75rem 1rem; font-weight: 700; border: 2px solid var(--brand); }
+  .skip-link:focus { top: 1rem; }
+
+  /* [확인 필요] 강조 */
+  mark.check { background: #fef3c7; color: #92400e; padding: 0 .3em; border-radius: 3px; font-weight: 600; font-size: .85em; white-space: nowrap; }
+
+  /* 사진 자리표시자 */
+  .ph { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; width: 100%; height: 100%;
+        background: repeating-linear-gradient(45deg, #e5e7eb 0 12px, #dfe2e6 12px 24px); color: #4b5563; text-align: center; padding: 1rem; font-size: .8125rem; }
+  .ph svg { width: 2rem; height: 2rem; opacity: .7; }
+  .ph-dark { background: linear-gradient(135deg, #6b7280 0%, #374151 55%, #1f2937 100%); color: #f3f4f6; justify-content: flex-start; align-items: flex-end; }
+  .ph-dark svg { display: none; }
+  .ph-dark .ph-label { background: rgba(0,0,0,.55); padding: .25rem .6rem; border-radius: 4px; margin-top: .5rem; }
+
+  /* 헤더 메뉴 */
+  .nav-link { position: relative; }
+  .nav-link::after { content: ''; position: absolute; left: .75rem; right: .75rem; bottom: .25rem; height: 3px; background: var(--brand); transform: scaleX(0); transition: transform .25s ease; }
+  .nav-link:hover::after, .nav-link[aria-current="location"]::after { transform: scaleX(1); }
+  .nav-link[aria-current="location"] { color: var(--brand); }
+  .m-nav-link[aria-current="location"] { color: var(--brand); background: #eaf1f9; border-left-color: var(--brand); }
+  #site-header.is-scrolled { box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+
+  /* 슬라이더 */
+  .slide { opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility .8s; }
+  .slide.is-active { opacity: 1; visibility: visible; }
+  .ind .fill { transform: scaleX(0); transform-origin: left center; }
+  .ind[aria-current="true"] .fill { animation: hero-fill var(--dur, 6000ms) linear forwards; }
+  #hero.is-paused .ind[aria-current="true"] .fill { animation-play-state: paused; }
+  @keyframes hero-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* 산업별 솔루션 */
+  .sol-btn[aria-expanded="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .sol-btn[aria-expanded="true"] .sol-icon { background: rgba(255,255,255,.15); color: #fff; }
+  .fade-in { animation: fade-in .35s ease both; }
+  @keyframes fade-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  /* 떠오르는 효과 (JS 동작 + 모션 허용일 때만) */
+  .js-motion .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .js-motion .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* 폼 */
+  .field-input { width: 100%; border: 1px solid #6b7280; border-radius: 4px; padding: .75rem .9rem; background: #fff; color: #111827; }
+  .field-input::placeholder { color: #6b7280; }
+  .field-input:focus-visible { outline: 3px solid var(--brand); outline-offset: 0; border-color: var(--brand); }
+  .field-input[aria-invalid="true"] { border-color: #b91c1c; border-width: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .ind[aria-current="true"] .fill { transform: scaleX(1); }
+  }
+</style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+  <a href="#main" class="skip-link" id="skip-link">본문 바로가기</a>
+
+  <div id="utility"></div>
+  <header id="site-header" class="sticky top-0 z-50 bg-white border-b border-gray-200 transition-shadow"></header>
+
+  <main id="main" tabindex="-1">
+    <h1 class="sr-only" id="page-heading"></h1>
+    <section id="hero"      data-nav=""></section>
+    <section id="about"     data-nav="about"     class="bg-white py-20 md:py-28"     aria-labelledby="about-title"></section>
+    <section id="sites"     data-nav="about"     class="bg-gray-50 py-20 md:py-24"   aria-labelledby="sites-title"></section>
+    <section id="products"  data-nav="products"  class="bg-white py-20 md:py-28"     aria-labelledby="products-title"></section>
+    <section id="solutions" data-nav="solutions" class="bg-gray-50 py-20 md:py-28"   aria-labelledby="solutions-title"></section>
+    <section id="carbon"    data-nav="carbon"    class="bg-brand-light py-20 md:py-28" aria-labelledby="carbon-title"></section>
+    <section id="news"      data-nav="news"      class="bg-white py-20 md:py-28"     aria-labelledby="news-title"></section>
+    <section id="contact"   data-nav="contact"   class="bg-gray-100 border-t border-gray-200 py-20 md:py-24" aria-labelledby="contact-title"></section>
+  </main>
+
+  <footer id="footer" class="bg-[#0a2540] text-gray-300 on-dark"></footer>
+
+  <noscript><p style="padding:1rem;text-align:center">이 페이지는 JavaScript를 사용해 내용을 표시합니다. 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 공통 도우미 ---------- */
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CHECK = '[확인 필요]';
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* 문구 출력: HTML 이스케이프 + [확인 필요] 강조 */
+  const t = (s) => esc(s).split(CHECK).join('<mark class="check">' + CHECK + '</mark>');
+  /* 속성용: [확인 필요] 문구는 그대로 둠 */
+  const a = (s) => esc(s);
+
+  const SVG = (inner, opts = {}) =>
+    `<svg viewBox="0 0 24 24" width="${opts.size || 20}" height="${opts.size || 20}" aria-hidden="true" focusable="false" ${opts.fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="' + (opts.sw || 1.8) + '" stroke-linecap="round" stroke-linejoin="round"'}>${inner}</svg>`;
+
+  const ICON = {
+    youtube:   SVG('<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/>', { fill: true, size: 18 }),
+    instagram: SVG('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>', { size: 18 }),
+    facebook:  SVG('<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5z"/>', { fill: true, size: 18 }),
+    linkedin:  SVG('<rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9h4v2a4.5 4.5 0 0 1 7 3.5V21h-4v-6a2 2 0 0 0-4 0v6h-3z"/>', { fill: true, size: 18 }),
+    blog:      SVG('<path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/>', { size: 18 }),
+    menu:      SVG('<path d="M4 7h16M4 12h16M4 17h16"/>', { size: 24, sw: 2 }),
+    close:     SVG('<path d="M6 6l12 12M18 6L6 18"/>', { size: 24, sw: 2 }),
+    arrow:     SVG('<path d="M5 12h14M13 6l6 6-6 6"/>', { size: 18, sw: 2 }),
+    prev:      SVG('<path d="M15 6l-6 6 6 6"/>', { size: 18, sw: 2.2 }),
+    next:      SVG('<path d="M9 6l6 6-6 6"/>', { size: 18, sw: 2.2 }),
+    pause:     SVG('<path d="M8 5h3v14H8zM13 5h3v14h-3z"/>', { fill: true, size: 16 }),
+    play:      SVG('<path d="M8 5l11 7-11 7z"/>', { fill: true, size: 16 }),
+    image:     SVG('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'),
+    check:     SVG('<path d="M5 12l5 5 9-10"/>', { size: 22, sw: 2.4 }),
+    car:       SVG('<path d="M3 13l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 8l2 5v4h-2M3 13v4h2M3 13h18"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/><path d="M9.5 17h5"/>', { size: 28, sw: 1.6 }),
+    building:  SVG('<path d="M4 21V9l8-5 8 5v12"/><path d="M2 21h20"/><path d="M9 21v-5h6v5"/><path d="M8 11h2M14 11h2"/>', { size: 28, sw: 1.6 }),
+    ship:      SVG('<path d="M3 14h18l-2 4H5z"/><path d="M6 14V9h12v5"/><path d="M12 9V4M9.5 6h5"/><path d="M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/>', { size: 28, sw: 1.6 }),
+    bolt:      SVG('<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>', { size: 28, sw: 1.6 }),
+    bridge:    SVG('<path d="M2 9h20M2 18h20M4 9v9M20 9v9"/><path d="M4 9c3 5 13 5 16 0"/><path d="M8 18v-5M12 18v-4M16 18v-5"/>', { size: 28, sw: 1.6 }),
+    shield:    SVG('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', { size: 28, sw: 1.6 })
+  };
+
+  /* 사진 자리표시자: 회색 박스 + alt 텍스트 */
+  const ph = (alt, extra = '') =>
+    `<div class="ph ${extra}" role="img" aria-label="${a(alt)}">${ICON.image}<span class="ph-label" aria-hidden="true">${t(alt)}</span></div>`;
+
+  /* 섹션 제목 */
+  const head = (s, id, extraCls = 'mb-10 md:mb-14') => `
+    <div class="${extraCls}">
+      <p class="text-sm font-bold tracking-[0.2em] text-brand">${t(s.eyebrow)}</p>
+      <h2 id="${id}" class="mt-3 text-3xl md:text-4xl font-bold text-gray-900 leading-tight">${t(s.heading)}</h2>
+      ${s.lead ? `<p class="mt-4 text-gray-600 md:text-lg max-w-3xl">${t(s.lead)}</p>` : ''}
+    </div>`;
+
+  const delay = (i, step = 80, mod = 4) => `style="transition-delay:${(i % mod) * step}ms"`;
+  const isExternal = (url) => /^https?:\/\//.test(url);
+
+  /* ---------- 1. 유틸리티 바 ---------- */
+  function renderUtility() {
+    const u = DATA.utility;
+    $('#utility').innerHTML = `
+      <div class="bg-gray-900 text-gray-300 text-sm on-dark">
+        <div class="container-x flex items-center justify-between h-10">
+          <ul class="flex items-center -ml-2" aria-label="${a(u.snsLabel)}">
+            ${u.sns.map((s) => `
+              <li><a href="${a(s.url)}" class="inline-flex p-2 text-gray-300 hover:text-white rounded"
+                ${isExternal(s.url) ? 'target="_blank" rel="noopener noreferrer"' : ''}
+                aria-label="${a(s.name)}${isExternal(s.url) ? ' (새 창)' : ''}">${ICON[s.icon] || ''}</a></li>`).join('')}
+          </ul>
+          <div class="flex items-center gap-4">
+            <ul class="flex items-center gap-1" aria-label="${a(u.languageLabel)}">
+              ${u.languages.map((l, i) => `
+                ${i ? '<li aria-hidden="true" class="text-gray-500">|</li>' : ''}
+                <li><a href="${a(l.href)}" lang="${a(l.lang)}" class="px-1.5 py-1 rounded ${l.active ? 'text-white font-bold' : 'text-gray-400 hover:text-white'}"
+                  ${l.active ? 'aria-current="true"' : ''}>${t(l.label)}</a></li>`).join('')}
+            </ul>
+            <a href="${a(u.contactHref)}" class="px-2 py-1 rounded text-gray-200 hover:text-white underline-offset-4 hover:underline">${t(u.contactLabel)}</a>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- 2. 헤더 ---------- */
+  function renderHeader() {
+    const n = DATA.nav, L = DATA.navLabels;
+    $('#skip-link').textContent = L.skip;
+    $('#site-header').innerHTML = `
+      <div class="container-x flex items-center justify-between h-16 md:h-20">
+        <a href="#hero" class="flex items-baseline gap-2 rounded" aria-label="${a(DATA.meta.logoSub)} 처음으로">
+          <span class="text-xl md:text-2xl font-extrabold tracking-tight text-brand">${t(DATA.meta.logoText)}</span>
+          <span class="hidden sm:inline md:hidden lg:inline text-sm font-semibold text-gray-600">${t(DATA.meta.logoSub)}</span>
+        </a>
+        <nav aria-label="${a(L.main)}" class="hidden md:block">
+          <ul class="flex items-center">
+            ${n.map((m) => `<li><a href="#${a(m.id)}" data-nav-link="${a(m.id)}" class="nav-link block px-2.5 lg:px-4 py-3 font-semibold text-gray-800 hover:text-brand rounded">${t(m.label)}</a></li>`).join('')}
+          </ul>
+        </nav>
+        <button type="button" id="menu-toggle" class="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 text-gray-900 rounded"
+          aria-expanded="false" aria-controls="mobile-menu" aria-label="${a(L.open)}">${ICON.menu}</button>
+      </div>
+      <nav id="mobile-menu" class="md:hidden border-t border-gray-200 bg-white" aria-label="${a(L.main)}" hidden>
+        <ul class="py-2">
+          ${n.map((m) => `<li><a href="#${a(m.id)}" data-nav-link="${a(m.id)}" class="m-nav-link block px-5 py-3.5 font-semibold text-gray-800 border-l-4 border-transparent">${t(m.label)}</a></li>`).join('')}
+        </ul>
+      </nav>`;
+  }
+
+  /* ---------- 3. 메인 비주얼 슬라이더 ---------- */
+  function renderHero() {
+    const h = DATA.hero, c = h.controls, total = h.slides.length;
+    const el = $('#hero');
+    el.setAttribute('aria-roledescription', '캐러셀');
+    el.setAttribute('aria-label', h.label);
+    el.style.setProperty('--dur', h.interval + 'ms');
+    el.innerHTML = `
+      <div class="relative h-[540px] md:h-[600px] lg:h-[640px] overflow-hidden bg-gray-700 on-dark">
+        <div id="hero-slides" aria-live="off">
+          ${h.slides.map((s, i) => `
+            <div class="slide absolute inset-0 ${i === 0 ? 'is-active' : ''}" role="group" aria-roledescription="슬라이드"
+                 aria-label="${i + 1} / ${total}" ${i === 0 ? '' : 'aria-hidden="true" inert'}>
+              ${ph(s.imageAlt, 'ph-dark absolute inset-0')}
+              <div class="absolute inset-x-0 bottom-24 md:bottom-28">
+                <div class="container-x">
+                  <div class="max-w-xl bg-black/75 text-white p-6 md:p-10">
+                    <p class="text-xs md:text-sm font-bold tracking-[0.2em] text-sky-200">${t(s.eyebrow)}</p>
+                    <h2 class="mt-3 text-2xl md:text-4xl font-bold leading-snug">${t(s.title)}</h2>
+                    <p class="mt-3 md:mt-4 text-gray-200 md:text-lg">${t(s.desc)}</p>
+                    ${s.cta ? `<a href="${a(s.cta.href)}" class="mt-6 inline-flex items-center gap-2 bg-white text-brand font-semibold px-5 py-3 hover:bg-sky-50">${t(s.cta.label)}${ICON.arrow}</a>` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>`).join('')}
+        </div>
+        <div class="absolute inset-x-0 bottom-7 md:bottom-10">
+          <div class="container-x">
+            <div class="inline-flex items-center gap-1 bg-black/75 text-white rounded-full px-1.5 py-1">
+              <button type="button" id="hero-prev" class="inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-white/15" aria-label="${a(c.prev)}">${ICON.prev}</button>
+              <div class="flex items-center" role="group" aria-label="${a(c.choose)}">
+                ${h.slides.map((s, i) => `
+                  <button type="button" class="ind inline-flex items-center h-10 px-1.5 rounded" data-index="${i}"
+                    aria-label="${i + 1}번 슬라이드: ${a(s.title)}" ${i === 0 ? 'aria-current="true"' : ''}>
+                    <span class="block w-8 md:w-12 h-1 bg-white/40 rounded overflow-hidden"><span class="fill block h-full w-full bg-white"></span></span>
+                  </button>`).join('')}
+              </div>
+              <button type="button" id="hero-next" class="inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-white/15" aria-label="${a(c.next)}">${ICON.next}</button>
+              <button type="button" id="hero-toggle" class="inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-white/15 border-l border-white/20"
+                aria-label="${a(c.pause)}">${ICON.pause}</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function initHero() {
+    const hero = $('#hero');
+    const slides = $$('.slide', hero), inds = $$('.ind', hero);
+    const live = $('#hero-slides'), toggle = $('#hero-toggle');
+    const c = DATA.hero.controls, dur = DATA.hero.interval;
+    let cur = 0, timer = null, startAt = 0, remaining = dur;
+    let userPaused = REDUCED;          // 모션 줄이기 설정이면 자동 전환을 끄고 시작
+    let hoverPaused = false, focusPaused = false;
+
+    const playing = () => !userPaused && !hoverPaused && !focusPaused;
+
+    function schedule() {
+      clearTimeout(timer); timer = null;
+      if (!playing()) return;
+      startAt = performance.now();
+      timer = setTimeout(() => go(cur + 1), remaining);
+    }
+    function halt() {
+      if (!timer) return;
+      clearTimeout(timer); timer = null;
+      remaining = Math.max(0, remaining - (performance.now() - startAt));
+    }
+    function sync() {
+      hero.classList.toggle('is-paused', !playing());
+      live.setAttribute('aria-live', playing() ? 'off' : 'polite');
+      toggle.innerHTML = userPaused ? ICON.play : ICON.pause;
+      toggle.setAttribute('aria-label', userPaused ? c.play : c.pause);
+    }
+    function change(fn) { const was = playing(); fn(); const now = playing(); if (was && !now) halt(); else if (!was && now) schedule(); sync(); }
+
+    function go(i) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        const on = k === cur;
+        s.classList.toggle('is-active', on);
+        if (on) { s.removeAttribute('aria-hidden'); s.inert = false; } else { s.setAttribute('aria-hidden', 'true'); s.inert = true; }
+      });
+      inds.forEach((b, k) => {
+        if (k === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        const f = $('.fill', b); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+      });
+      remaining = dur;
+      schedule();
+    }
+
+    $('#hero-prev').addEventListener('click', () => go(cur - 1));
+    $('#hero-next').addEventListener('click', () => go(cur + 1));
+    inds.forEach((b) => b.addEventListener('click', () => go(+b.dataset.index)));
+    toggle.addEventListener('click', () => change(() => { userPaused = !userPaused; }));
+
+    hero.addEventListener('mouseenter', () => change(() => { hoverPaused = true; }));
+    hero.addEventListener('mouseleave', () => change(() => { hoverPaused = false; }));
+    hero.addEventListener('focusin', () => change(() => { focusPaused = true; }));
+    hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget)) change(() => { focusPaused = false; }); });
+
+    hero.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.target.closest('input, textarea')) return;
+      e.preventDefault();
+      go(cur + (e.key === 'ArrowRight' ? 1 : -1));
+      if (e.target.classList.contains('ind')) inds[cur].focus();
+    });
+
+    sync();
+    schedule();
+  }
+
+  /* ---------- 4. 회사소개 ---------- */
+  function renderAbout() {
+    const s = DATA.about;
+    $('#about').innerHTML = `
+      <div class="container-x">
+        <div class="reveal grid lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+          <div class="lg:col-span-5">${head(s, 'about-title', 'mb-0')}</div>
+          <div class="lg:col-span-7 space-y-4 text-gray-700 md:text-lg leading-relaxed">
+            ${s.paragraphs.map((p) => `<p>${t(p)}</p>`).join('')}
+          </div>
+        </div>
+        <dl id="stats" class="mt-12 md:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+          ${s.stats.map((st, i) => `
+            <div class="reveal bg-gray-50 border-t-4 border-brand p-4 md:p-7 flex flex-col" ${delay(i)}>
+              <dt class="text-sm md:text-base font-semibold text-gray-600">${t(st.label)}</dt>
+              <dd class="mt-2 md:mt-3">
+                <span class="sr-only">${a(formatNum(st.value, st))}${a(st.suffix)}</span>
+                <span aria-hidden="true" class="text-brand font-extrabold tabular-nums whitespace-nowrap">
+                  <span class="counter text-[1.75rem] sm:text-4xl md:text-5xl" data-i="${i}">0</span><span class="text-sm sm:text-base md:text-xl ml-0.5 font-bold">${t(st.suffix)}</span>
+                </span>
+                ${st.note ? `<span class="block mt-2 text-xs md:text-sm text-gray-600">${t(st.note)}</span>` : ''}
+              </dd>
+            </div>`).join('')}
+        </dl>
+      </div>`;
+  }
+  function formatNum(n, st) {
+    const d = st.decimals || 0;
+    return st.plain ? n.toFixed(d) : n.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function initCounters() {
+    const box = $('#stats');
+    const run = () => $$('.counter', box).forEach((el) => {
+      const st = DATA.about.stats[+el.dataset.i];
+      if (REDUCED) { el.textContent = formatNum(st.value, st); return; }
+      const start = performance.now(), D = 1600;
+      const step = (now) => {
+        const p = Math.min(1, (now - start) / D), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = formatNum(st.value * e, st);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    if (!('IntersectionObserver' in window)) return run();
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { run(); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(box);
+  }
+
+  /* ---------- 5. 사업장 ---------- */
+  function renderSites() {
+    const s = DATA.sites;
+    $('#sites').innerHTML = `
+      <div class="container-x">
+        <div class="reveal">${head(s, 'sites-title', 'mb-4')}<p class="mb-10 text-sm text-gray-600">${t(s.note)}</p></div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          ${s.items.map((it, i) => `
+            <li class="reveal bg-white border border-gray-200 flex flex-col" ${delay(i, 70, 5)}>
+              <div class="aspect-[16/10]">${ph(it.imageAlt)}</div>
+              <div class="p-5">
+                <h3 class="text-lg font-bold text-gray-900">${t(it.name)}</h3>
+                <p class="mt-0.5 text-sm text-gray-600">${t(it.region)}</p>
+                <p class="mt-3 text-sm text-gray-800"><span class="font-semibold text-brand">주요 제품</span> ${t(it.products)}</p>
+              </div>
+            </li>`).join('')}
+        </ul>
+      </div>`;
+  }
+
+  /* ---------- 6. 제품 ---------- */
+  function renderProducts() {
+    const s = DATA.products;
+    $('#products').innerHTML = `
+      <div class="container-x">
+        <div class="reveal">${head(s, 'products-title')}</div>
+        <ul class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+          ${s.items.map((it, i) => `
+            <li class="reveal group bg-white border border-gray-200 hover:border-brand hover:shadow-lg transition" ${delay(i)}>
+              <div class="aspect-[4/3] overflow-hidden">${ph(it.imageAlt)}</div>
+              <div class="p-4 md:p-5">
+                <h3 class="font-bold text-gray-900 md:text-lg">${t(it.name)}</h3>
+                <p class="mt-1 text-sm text-gray-600 leading-relaxed">${t(it.desc)}</p>
+              </div>
+            </li>`).join('')}
+        </ul>
+      </div>`;
+  }
+
+  /* ---------- 7. 산업별 솔루션 ---------- */
+  function renderSolutions() {
+    const s = DATA.solutions;
+    $('#solutions').innerHTML = `
+      <div class="container-x">
+        <div class="reveal">${head(s, 'solutions-title')}</div>
+        <ul class="reveal grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
+          ${s.items.map((it, i) => `
+            <li><button type="button" class="sol-btn w-full h-full flex flex-col items-center gap-3 px-3 py-6 bg-white border border-gray-200 text-gray-900 hover:border-brand transition-colors"
+              aria-expanded="false" aria-controls="sol-panel" data-sol="${i}">
+              <span class="sol-icon inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-light text-brand">${ICON[it.icon] || ''}</span>
+              <span class="font-semibold">${t(it.name)}</span>
+            </button></li>`).join('')}
+        </ul>
+        <div id="sol-panel" class="mt-6" role="region" aria-live="polite" aria-label="${a(s.heading)}">
+          <p class="text-gray-600 text-sm px-1">${t(s.hint)}</p>
+        </div>
+      </div>`;
+  }
+  function initSolutions() {
+    const s = DATA.solutions, panel = $('#sol-panel'), btns = $$('.sol-btn');
+    let open = -1;
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const i = +b.dataset.sol;
+      open = open === i ? -1 : i;
+      btns.forEach((x, k) => x.setAttribute('aria-expanded', String(k === open)));
+      if (open < 0) {
+        panel.setAttribute('aria-label', s.heading);
+        panel.removeAttribute('aria-labelledby');
+        panel.innerHTML = `<p class="text-gray-600 text-sm px-1">${t(s.hint)}</p>`;
+        return;
+      }
+      const it = s.items[open];
+      panel.removeAttribute('aria-label');
+      panel.setAttribute('aria-labelledby', 'sol-panel-title');
+      panel.innerHTML = `
+        <div class="fade-in bg-white border-t-4 border-brand shadow-sm p-6 md:p-8">
+          <h3 id="sol-panel-title" class="text-xl font-bold text-gray-900">${t(it.name)}${t(s.panelSuffix)}</h3>
+          <p class="mt-2 text-gray-600">${t(it.desc)}</p>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            ${it.products.map((p) => `<li><a href="#products" class="inline-flex items-center px-4 py-2 rounded-full border border-brand text-brand text-sm font-semibold hover:bg-brand hover:text-white transition-colors">${t(p)}</a></li>`).join('')}
+          </ul>
+        </div>`;
+    }));
+  }
+
+  /* ---------- 8. 탄소중립 ---------- */
+  function renderCarbon() {
+    const s = DATA.carbon, last = s.roadmap.length - 1;
+    $('#carbon').innerHTML = `
+      <div class="container-x grid lg:grid-cols-2 gap-12 lg:gap-20">
+        <div class="reveal">
+          ${head(s, 'carbon-title', 'mb-6')}
+          <div class="space-y-4 text-gray-700 md:text-lg leading-relaxed">${s.paragraphs.map((p) => `<p>${t(p)}</p>`).join('')}</div>
+          <div class="mt-8 bg-white border-l-4 border-brand p-5 md:p-6">
+            <p class="font-bold text-brand">${t(s.lowCarbon.title)}</p>
+            <p class="mt-1 text-gray-700">${t(s.lowCarbon.text)}</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <h3 class="text-lg font-bold text-gray-900 mb-6">${t(s.roadmapLabel)}</h3>
+          <ol class="relative ml-3 border-l-2 border-brand/30 space-y-6">
+            ${s.roadmap.map((r, i) => `
+              <li class="relative pl-8">
+                <span class="absolute -left-[11px] top-5 w-5 h-5 rounded-full ${i === last ? 'bg-brand' : 'bg-white border-4 border-brand'}" aria-hidden="true"></span>
+                <div class="${i === last ? 'bg-brand text-white' : 'bg-white text-gray-900'} p-5 md:p-6 shadow-sm">
+                  <p class="text-sm font-bold ${i === last ? 'text-sky-100' : 'text-brand'}">${t(r.phase)} · ${t(r.year)}</p>
+                  <p class="mt-1 text-xl font-bold">${t(r.title)}</p>
+                  <p class="mt-2 ${i === last ? 'text-white' : 'text-gray-600'}">${t(r.desc)}</p>
+                </div>
+              </li>`).join('')}
+          </ol>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- 9. 뉴스 ---------- */
+  function renderNews() {
+    const s = DATA.news;
+    const fmt = (d) => d.replace(/-/g, '.');
+    $('#news').innerHTML = `
+      <div class="container-x">
+        <div class="reveal flex flex-wrap items-end justify-between gap-4 mb-4">
+          ${head(s, 'news-title', 'mb-0')}
+          <a href="${a(s.moreHref)}" class="inline-flex items-center gap-1 font-semibold text-brand hover:underline underline-offset-4 py-2">${t(s.moreLabel)}${ICON.arrow}</a>
+        </div>
+        <p class="reveal mb-6 text-sm text-gray-600">${t(s.notice)}</p>
+        <ul class="reveal border-t-2 border-gray-900 divide-y divide-gray-200">
+          ${s.items.map((n) => `
+            <li><a href="${a(n.url)}" class="group flex flex-col md:flex-row md:items-center gap-1 md:gap-6 py-5 px-2 hover:bg-gray-50">
+              <span class="text-xs md:text-sm font-bold text-brand md:w-24 shrink-0">${t(n.category)}</span>
+              <span class="flex-1 font-semibold text-gray-900 md:text-lg group-hover:underline underline-offset-4">${t(n.title)}</span>
+              <time datetime="${a(n.date)}" class="text-sm text-gray-600 tabular-nums">${t(fmt(n.date))}</time>
+            </a></li>`).join('')}
+        </ul>
+      </div>`;
+  }
+
+  /* ---------- 10. 문의 ---------- */
+  function renderContact() {
+    const s = DATA.contact, f = s.fields;
+    const req = '<span class="text-red-700" aria-hidden="true">*</span>';
+    const input = (key, type) => `
+      <div>
+        <label for="f-${key}" class="block font-semibold text-gray-900 mb-1.5">${t(f[key].label)} ${req}</label>
+        <input id="f-${key}" name="${key}" type="${type}" class="field-input" aria-required="true" aria-describedby="err-${key}"
+          placeholder="${a(f[key].placeholder)}" ${f[key].autocomplete ? `autocomplete="${a(f[key].autocomplete)}"` : ''}>
+        <p id="err-${key}" class="err mt-1.5 text-sm font-medium text-red-700" hidden></p>
+      </div>`;
+    $('#contact').innerHTML = `
+      <div class="container-x grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <div class="reveal lg:col-span-5">
+          ${head(s, 'contact-title', 'mb-8')}
+          <dl class="space-y-3">
+            ${s.info.map((i) => `<div class="flex gap-4"><dt class="w-20 shrink-0 font-semibold text-gray-900">${t(i.label)}</dt><dd class="text-gray-700">${t(i.value)}</dd></div>`).join('')}
+          </dl>
+        </div>
+        <div class="reveal lg:col-span-7">
+          <form id="contact-form" class="bg-white p-6 md:p-10 shadow-sm space-y-5" novalidate>
+            <p class="text-sm text-gray-600">${t(s.requiredNote)}</p>
+            <div class="grid md:grid-cols-2 gap-5">${input('company', 'text')}${input('name', 'text')}</div>
+            ${input('email', 'email')}
+            <div>
+              <label for="f-message" class="block font-semibold text-gray-900 mb-1.5">${t(f.message.label)} ${req}</label>
+              <textarea id="f-message" name="message" rows="5" class="field-input resize-y" aria-required="true" aria-describedby="err-message"
+                placeholder="${a(f.message.placeholder)}"></textarea>
+              <p id="err-message" class="err mt-1.5 text-sm font-medium text-red-700" hidden></p>
+            </div>
+            <div>
+              <div class="flex items-start gap-3">
+                <input id="f-consent" name="consent" type="checkbox" class="mt-1 w-5 h-5 accent-[#0b4a8b] shrink-0" aria-required="true" aria-describedby="err-consent consent-detail">
+                <label for="f-consent" class="font-medium text-gray-900">${t(s.consentLabel)} ${req}</label>
+              </div>
+              <details class="mt-2 ml-8 text-sm text-gray-600">
+                <summary class="cursor-pointer underline underline-offset-4 w-fit rounded">${t(s.consentDetailTitle)}</summary>
+                <p id="consent-detail" class="mt-2">${t(s.consentDetail)}</p>
+              </details>
+              <p id="err-consent" class="err mt-1.5 ml-8 text-sm font-medium text-red-700" hidden></p>
+            </div>
+            <button type="submit" class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold px-8 py-3.5 rounded">${t(s.submitLabel)}${ICON.arrow}</button>
+            <div id="form-status" role="status" tabindex="-1" class="rounded"></div>
+          </form>
+        </div>
+      </div>`;
+  }
+  function initContact() {
+    const s = DATA.contact, E = s.errors, form = $('#contact-form'), status = $('#form-status');
+    const rules = {
+      company: (el) => el.value.trim() ? '' : E.company,
+      name:    (el) => el.value.trim() ? '' : E.name,
+      email:   (el) => !el.value.trim() ? E.emailRequired : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()) ? '' : E.emailFormat),
+      message: (el) => el.value.trim().length >= s.messageMinLength ? '' : E.message,
+      consent: (el) => el.checked ? '' : E.consent
+    };
+    const touched = new Set();
+    const check = (key) => {
+      const el = form.elements[key], err = $('#err-' + key), msg = rules[key](el);
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      err.textContent = msg; err.hidden = !msg;
+      return !msg;
+    };
+    Object.keys(rules).forEach((key) => {
+      const el = form.elements[key];
+      el.addEventListener('blur', () => { if (key !== 'consent' && el.value.trim()) touched.add(key); if (touched.has(key)) check(key); });
+      el.addEventListener(key === 'consent' ? 'change' : 'input', () => { if (touched.has(key)) check(key); });
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      status.innerHTML = '';
+      let first = null;
+      Object.keys(rules).forEach((key) => { touched.add(key); if (!check(key) && !first) first = form.elements[key]; });
+      if (first) { first.focus(); return; }
+      /* 실제 전송 없음: 여기에서 서버 전송 코드를 연결하세요. */
+      form.reset(); touched.clear();
+      Object.keys(rules).forEach((key) => form.elements[key].removeAttribute('aria-invalid'));
+      status.innerHTML = `<div class="fade-in flex items-start gap-3 bg-green-50 border border-green-700 text-green-900 p-4 rounded">${ICON.check}<p class="font-semibold">${t(s.successMessage)}</p></div>`;
+      status.focus();
+    });
+  }
+
+  /* ---------- 11. 푸터 ---------- */
+  function renderFooter() {
+    const s = DATA.footer;
+    $('#footer').innerHTML = `
+      <div class="container-x py-14 grid md:grid-cols-12 gap-10">
+        <div class="md:col-span-7">
+          <p class="text-2xl font-extrabold text-white tracking-tight">${t(DATA.meta.logoText)}</p>
+          <address class="not-italic mt-5 space-y-2 text-sm leading-relaxed">
+            ${s.addresses.map((ad) => `<p><span class="font-semibold text-white">${t(ad.label)}</span> ${t(ad.value)}</p>`).join('')}
+            <p><span class="font-semibold text-white">${t(s.phone.label)}</span> ${t(s.phone.value)}</p>
+          </address>
+        </div>
+        <nav class="md:col-span-5" aria-labelledby="footer-links-title">
+          <h2 id="footer-links-title" class="font-bold text-white">${t(s.quickLinksTitle)}</h2>
+          <ul class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-sm">
+            ${DATA.nav.map((m) => `<li><a href="#${a(m.id)}" class="inline-block py-1.5 hover:text-white hover:underline underline-offset-4 rounded">${t(m.label)}</a></li>`).join('')}
+          </ul>
+        </nav>
+      </div>
+      <div class="border-t border-white/15">
+        <div class="container-x py-6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-sm">
+          <ul class="flex flex-wrap gap-x-5 gap-y-1">
+            ${s.policies.map((p) => `<li><a href="${a(p.href)}" class="${p.strong ? 'font-bold text-white' : ''} hover:underline underline-offset-4 rounded">${t(p.label)}</a></li>`).join('')}
+          </ul>
+          <p>${t(s.copyright)}</p>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- 헤더 동작: 모바일 메뉴 · 현재 섹션 강조 · 그림자 ---------- */
+  function initHeader() {
+    const btn = $('#menu-toggle'), menu = $('#mobile-menu'), L = DATA.navLabels;
+    let open = false;
+    const setMenu = (o) => {
+      open = o; menu.hidden = !o;
+      btn.setAttribute('aria-expanded', String(o));
+      btn.setAttribute('aria-label', o ? L.close : L.open);
+      btn.innerHTML = o ? ICON.close : ICON.menu;
+    };
+    btn.addEventListener('click', () => setMenu(!open));
+    $$('a', menu).forEach((l) => l.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { setMenu(false); btn.focus(); } });
+    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
+    const header = $('#site-header');
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    const setActive = (id) => $$('[data-nav-link]').forEach((l) => {
+      if (id && l.dataset.navLink === id) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current');
+    });
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActive(e.target.dataset.nav); }),
+      { rootMargin: '-45% 0px -50% 0px' });
+    $$('main section[data-nav]').forEach((sec) => io.observe(sec));
+  }
+
+  /* ---------- 떠오르는 효과 ---------- */
+  function initReveal() {
+    if (REDUCED || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('js-motion');
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    $$('.reveal').forEach((el) => io.observe(el));
+  }
+
+  /* ---------- 실행 ---------- */
+  $('#page-heading').textContent = DATA.meta.pageHeading;
+  renderUtility(); renderHeader(); renderHero(); renderAbout(); renderSites(); renderProducts();
+  renderSolutions(); renderCarbon(); renderNews(); renderContact(); renderFooter();
+  initHeader(); initHero(); initCounters(); initSolutions(); initContact(); initReveal();
+})();
+</script>
+</body>
+</html>
