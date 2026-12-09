@@ -1,3 +1,6 @@
+# hyundai-steel-site
+현대제철 미니 홈페이지
+
 # 현대제철 소개 페이지
 
 정적 페이지(`index.html`) + 기상청 생활기상지수를 가져오는 서버 함수 1개(`api/living-weather.js`)로 구성됩니다.
