@@ -1,0 +1,8 @@
+# 비밀 값 — 절대 커밋하지 않음
+.env
+.env.*
+!.env.example
+# 도구 폴더
+.vercel
+.netlify
+node_modules

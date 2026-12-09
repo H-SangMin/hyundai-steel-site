@@ -95,13 +95,32 @@ const DATA = {
     eyebrow: 'BUSINESS SITES',
     heading: '국내 주요 사업장',
     note: '※ 사업장별 생산 제품은 최신 기준으로 [확인 필요]',
+    /* areaNo: 기상청 생활기상지수 지역코드(10자리). 비워 두면 날씨 칸에 '정보 없음'이 표시됩니다.
+       areaLabel: 사업장 위치와 다른 넓은 지역 값을 쓸 때 화면에 표시할 기준 지역 */
     items: [
-      { name: '당진제철소', region: '충청남도 당진', products: '열연·냉연·후판·자동차강판·특수강', imageAlt: '당진제철소 사진' },
-      { name: '인천공장',   region: '인천광역시',   products: '철근·H형강·형강',                 imageAlt: '인천공장 사진' },
-      { name: '포항공장',   region: '경상북도 포항', products: '형강·철근',                       imageAlt: '포항공장 사진' },
-      { name: '순천공장',   region: '전라남도 순천', products: '냉연·도금 자동차강판',            imageAlt: '순천공장 사진' },
-      { name: '울산공장',   region: '울산광역시',   products: '자동차용·구조용 강관',             imageAlt: '울산공장 사진' }
+      { name: '당진제철소', region: '충청남도 당진', products: '열연·냉연·후판·자동차강판·특수강', imageAlt: '당진제철소 사진', areaNo: '4427000000' },
+      { name: '인천공장',   region: '인천광역시',   products: '철근·H형강·형강',                 imageAlt: '인천공장 사진',   areaNo: '2812500000', areaLabel: '인천 제물포구 기준' },
+      { name: '포항공장',   region: '경상북도 포항', products: '형강·철근',                       imageAlt: '포항공장 사진',   areaNo: '4711100000' },
+      { name: '순천공장',   region: '전라남도 순천', products: '냉연·도금 자동차강판',            imageAlt: '순천공장 사진',   areaNo: '1215000000' },
+      { name: '울산공장',   region: '울산광역시',   products: '자동차용·구조용 강관',             imageAlt: '울산공장 사진',   areaNo: '3120000000' }
     ]
+  },
+
+  /* 사업장 카드의 '오늘의 생활기상' (기상청 생활기상지수, 서버 함수 /api/living-weather 경유) */
+  weather: {
+    endpoint: '/api/living-weather',
+    title: '오늘의 생활기상',
+    loading: '불러오는 중…',
+    error: '기상 정보를 불러오지 못했습니다.',
+    noData: '정보 없음',
+    uvLabel: '자외선 지수',
+    uvMaxLabel: '오늘 최고',
+    airLabel: '대기정체 지수',
+    source: '출처: 기상청 생활기상지수',
+    issuedSuffix: '시 발표',
+    /* 단계 기준(이상) · 화면 문구 · 색 */
+    uvLevels:  [ { min: 11, label: '위험', tone: 'danger' }, { min: 8, label: '매우 높음', tone: 'veryHigh' }, { min: 6, label: '높음', tone: 'high' }, { min: 3, label: '보통', tone: 'normal' }, { min: 0, label: '낮음', tone: 'low' } ],
+    airLevels: [ { min: 100, label: '매우 높음', tone: 'veryHigh' }, { min: 75, label: '높음', tone: 'high' }, { min: 50, label: '보통', tone: 'normal' }, { min: 0, label: '낮음', tone: 'low' } ]
   },
 
   products: {
@@ -604,10 +623,59 @@ const DATA = {
                 <h3 class="text-lg font-bold text-gray-900">${t(it.name)}</h3>
                 <p class="mt-0.5 text-sm text-gray-600">${t(it.region)}</p>
                 <p class="mt-3 text-sm text-gray-800"><span class="font-semibold text-brand">주요 제품</span> ${t(it.products)}</p>
+                <div class="wx mt-4 pt-4 border-t border-gray-200" data-site="${i}">
+                  <p class="text-xs font-bold text-gray-700">${t(DATA.weather.title)}${it.areaLabel ? ` <span class="font-normal text-gray-600">(${t(it.areaLabel)})</span>` : ''}</p>
+                  <div class="wx-body mt-2 text-sm text-gray-600">${t(it.areaNo ? DATA.weather.loading : DATA.weather.noData)}</div>
+                </div>
               </div>
             </li>`).join('')}
         </ul>
+        <p id="wx-source" class="mt-6 text-xs text-gray-600" hidden></p>
       </div>`;
+  }
+
+  /* ---------- 5-1. 사업장 생활기상 (서버 함수 호출) ---------- */
+  const TONE = {
+    low: 'bg-green-100 text-green-800', normal: 'bg-blue-100 text-blue-800', high: 'bg-amber-100 text-amber-900',
+    veryHigh: 'bg-red-100 text-red-800', danger: 'bg-purple-100 text-purple-900'
+  };
+  const levelOf = (v, levels) => levels.find((l) => v >= l.min) || levels[levels.length - 1];
+  const badge = (v, levels) => {
+    if (v == null || Number.isNaN(v)) return `<span class="text-gray-600">${t(DATA.weather.noData)}</span>`;
+    const l = levelOf(v, levels);
+    return `<span class="inline-block px-2 py-0.5 rounded text-xs font-bold ${TONE[l.tone] || ''}">${t(l.label)}</span> <span class="tabular-nums text-gray-700">${v}</span>`;
+  };
+  async function initWeather() {
+    const W = DATA.weather, items = DATA.sites.items;
+    const boxes = $$('#sites .wx');
+    const areas = [...new Set(items.map((it) => it.areaNo).filter((a) => /^\d{10}$/.test(a || '')))];
+    if (!areas.length) return;
+    const setBody = (i, html) => { const b = $('.wx-body', boxes[i]); if (b) b.innerHTML = html; };
+    try {
+      const qs = areas.map((a) => 'areaNo=' + a).join('&');
+      const res = await fetch(`${W.endpoint}?${qs}`, { signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || res.status);
+      items.forEach((it, i) => {
+        if (!it.areaNo) return;
+        const r = data.areas[it.areaNo] || {};
+        if (!r.uv && !r.air) { setBody(i, t(W.noData)); return; }
+        const row = (label, html) => `<div class="flex items-center justify-between gap-2"><dt>${t(label)}</dt><dd class="text-right">${html}</dd></div>`;
+        setBody(i, `<dl class="space-y-1.5 text-gray-800">
+          ${row(W.uvLabel, badge(r.uv?.value, W.uvLevels))}
+          ${r.uv && r.uv.max !== r.uv.value ? row(W.uvMaxLabel, badge(r.uv.max, W.uvLevels)) : ''}
+          ${row(W.airLabel, badge(r.air?.value, W.airLevels))}
+        </dl>`);
+      });
+      if (data.issuedAt) {
+        const s = data.issuedAt, src = $('#wx-source');
+        src.textContent = `${W.source} · ${s.slice(0, 4)}.${s.slice(4, 6)}.${s.slice(6, 8)} ${s.slice(8, 10)}${W.issuedSuffix}`;
+        src.hidden = false;
+      }
+    } catch (err) {
+      console.warn('[생활기상]', err);
+      items.forEach((it, i) => { if (it.areaNo) setBody(i, t(W.error)); });
+    }
   }
 
   /* ---------- 6. 제품 ---------- */
@@ -880,7 +948,7 @@ const DATA = {
   $('#page-heading').textContent = DATA.meta.pageHeading;
   renderUtility(); renderHeader(); renderHero(); renderAbout(); renderSites(); renderProducts();
   renderSolutions(); renderCarbon(); renderNews(); renderContact(); renderFooter();
-  initHeader(); initHero(); initCounters(); initSolutions(); initContact(); initReveal();
+  initHeader(); initHero(); initCounters(); initSolutions(); initContact(); initReveal(); initWeather();
 })();
 </script>
 </body>
